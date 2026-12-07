@@ -2,7 +2,7 @@
 
 Yuanhongde Wang · 2026 · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · [Read the preprint (PDF)](paper/main.pdf)
 
-[![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)](#citation-and-licenses)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922330.svg)](https://doi.org/10.5281/zenodo.24922330)
 
 Each agent minimizes expected Euclidean distance to the facility. The planner evaluates the expected realized $L_p$ norm of those distances. The two-agent optimum is exact for every exponent and every positive finite dimension. The lower bounds allow arbitrary labeled strategyproof-in-expectation rules, including rules that depend on absolute coordinates.
 
@@ -56,6 +56,6 @@ cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on
 
 ## Citation and licenses
 
-Cite Yuanhongde Wang (2026), *Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost*. Zenodo DOI pending assignment. [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
+Cite Yuanhongde Wang (2026), *Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost*, DOI: [`10.5281/zenodo.24922330`](https://doi.org/10.5281/zenodo.24922330). [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
 
 The code, scripts and Lean development use the MIT License. The manuscript, PDF and other materials in `paper/` use Creative Commons Attribution 4.0 International (CC BY 4.0). [Code license](LICENSE) · [Paper license](paper/LICENSE)
