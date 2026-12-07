@@ -1,0 +1,47 @@
+Two agents, D=2^(1-1/p), D=2 at infinity.
+d=1: CRD attains (1+D)/2 throughout.
+d>=2, D <= 5/3: CRD attains (1+D)/2.
+5/3 < D < sqrt(2)+1/2: RD/sphere mixture attains (8D-4+sqrt(8(2-D)(D+1)))/9.
+sqrt(2)+1/2 <= D <= 2: square/sphere lottery attains sqrt(2).
+Finite averaging center/endpoint identities checked on four rational scales.
+Finite-p LP dual: 4851 exact diagnostic evaluations plus analytic continuum proof.
+p=2 even-population optimum: [1.20710678, 1.20710679]
+p=2 n=3 certified cluster lower bound: [1.04538513, 1.04538514]
+p=2 n=5 certified cluster lower bound: [1.10193268, 1.10193269]
+Two agents, p=4: exact ratio enclosed in [1.34079791, 1.34079792].
+Two agents, p=8: exact ratio enclosed in [1.40133420, 1.40133421].
+Two agents, p=16: the square/sphere lottery is exactly optimal at sqrt(2).
+Replicated p=2 rational LP, 793 columns, primal = dual = 141889862787821/120000000000000
+Finite LP multipliers: 5079521779099/240000000000000 65956234120339/240000000000000
+Unrestricted n=3 p=2 lower bound 739/625; 13 Bernstein rectangles, maximum depth 12.
+Four noncollinear planar profiles, p=2: exact finite-report LP optimum sqrt(6/5).
+URCM weight 23/343, 2048 exact intervals, enclosure of certified upper bound [1.19878900, 1.19878901].
+Best fixed URCM/CRD mixture lies strictly between 1.198787 and 1.198790.
+Two integral triples, p=1: certified ratio > 20017/20000.
+Enclosure of the verified lower estimate for its excess: [0.00085388, 0.00085389]
+p=2 n=3 hybrid: URCM weight=1/16385, upper bound=[1.20710431, 1.20710432], improvement > 1/491550.
+p=1 n=3: cos(angle at deviating report) < -51/100; manipulation gain > 1/32.
+Unrestricted two-profile social-cost lower certificate: ratio > 100001/100000 on at least one profile.
+p=4 CRD: all 100 intervals covered, uniform upper <= 13962211151/10000000000 < 7/5.
+CLW n=3 p=4 upper > 7/5, increasing thereafter. At n=2 the exact CRD ratio is (1+8^(1/4))/2.
+p=4 all n: 1/100 URCM plus 99/100 CRD has upper <= 279815366451/200000000000 < 7/5.
+Two-cluster profile ratios (enclosures rounded outwards)
+n=2 k=1 p=3/2 CRD=[1.12996052, 1.12996053] URCM=see paper (even tie)
+n=2 k=1 p=2 CRD=[1.20710678, 1.20710679] URCM=[1.41421356, 1.41421357]
+n=2 k=1 p=4 CRD=[1.34089641, 1.34089642] URCM=see paper (even tie)
+n=3 k=1 p=3/2 CRD=[1.15695644, 1.15695645] URCM=[1.07721734, 1.07721735]
+n=3 k=1 p=2 CRD=[1.19692342, 1.19692343] URCM=[1.22474487, 1.22474488]
+n=3 k=1 p=4 CRD=[1.35592492, 1.35592493] URCM=[1.54993131, 1.54993132]
+n=4 k=1 p=3/2 CRD=[1.18401141, 1.18401142] URCM=[1.03574416, 1.03574417]
+n=4 k=1 p=2 CRD=[1.18301270, 1.18301271] URCM=[1.15470053, 1.15470054]
+n=4 k=1 p=4 CRD=[1.36261698, 1.36261699] URCM=[1.48443852, 1.48443853]
+n=4 k=2 p=3/2 CRD=[1.12996052, 1.12996053] URCM=see paper (even tie)
+n=4 k=2 p=2 CRD=[1.20710678, 1.20710679] URCM=[1.41421356, 1.41421357]
+n=4 k=2 p=4 CRD=[1.34089641, 1.34089642] URCM=see paper (even tie)
+n=5 k=1 p=3/2 CRD=[1.20014179, 1.20014180] URCM=[1.02041377, 1.02041378]
+n=5 k=1 p=2 CRD=[1.17082039, 1.17082040] URCM=[1.11803398, 1.11803399]
+n=5 k=1 p=4 CRD=[1.36029434, 1.36029436] URCM=[1.44255644, 1.44255645]
+n=5 k=2 p=3/2 CRD=[1.14023884, 1.14023885] URCM=[1.13040381, 1.13040382]
+n=5 k=2 p=2 CRD=[1.20352610, 1.20352611] URCM=[1.29099444, 1.29099445]
+n=5 k=2 p=4 CRD=[1.34750374, 1.34750375] URCM=[1.60141636, 1.60141637]
+Regular n-gons, n=3,4,5: mean zero and unit radii give CRD=(1+sqrt(2))/2 at p=2.

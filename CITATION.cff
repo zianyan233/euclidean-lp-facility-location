@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or verification materials."
+type: software
+title: "Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  license: CC-BY-4.0

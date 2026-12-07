@@ -1,0 +1,1153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={Randomized strategyproof facility location in finite Euclidean dimensions},
+  pdfkeywords={facility location, strategyproofness, approximation ratios, Euclidean distance, Lp social cost}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\CRD}{\mathrm{CRD}}
+\newcommand{\URCM}{\mathrm{URCM}}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Unrestricted Randomized Bounds for Euclidean\\ Facility Location under \texorpdfstring{$L_p$}{Lp} Social Cost}
+\author{Yuanhongde Wang\thanks{AI assistance was used in preparing the text and
+verification materials. Section~\ref{sec:verification} specifies the scope
+of the Lean proofs and exact arithmetic checks.
+\textcopyright~2026 Yuanhongde Wang.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}\\[-1pt]
+  \small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the optimal randomized strategyproof approximation ratio for two
+agents under expected realized $L_p$ social cost, for every $1\le p\le\infty$
+and every finite Euclidean dimension. On the line, centroid random dictatorship
+(CRD) is optimal throughout. In dimensions at least two, the optimal rule
+changes from CRD to a mixture of random dictatorship and a perpendicular-bisector
+lottery, then to a full-radius orthogonal sphere lottery. The transitions occur
+at $2^{1-1/p}=5/3$ and $\sqrt2+1/2$. The lower bounds allow labeled mechanisms
+and arbitrary outcome laws. At $p=2$, CRD is optimal at every even population
+and uniformly over populations. For three planar agents the unrestricted
+$p=2$ optimum lies in $[1.1824,1.198790)$, and at $p=1$ two integral triples
+force a ratio above $1.00085$. Both three-agent optima remain open.
+At $p=4$ a fourth-moment estimate bounds CRD's ratio by $1.3962211151$
+in every finite dimension for all populations of at least three.
+
+\end{abstract}
+
+\section{Introduction}
+
+An agent reports a point in Euclidean space and pays the distance from
+her true location to a single facility. The planner evaluates the
+power mean of the resulting distances. For a randomized facility the
+planner takes the expectation after evaluating this mean. Chan, Lin,
+and Wang (CLW) analyze three mechanisms for this objective in
+arXiv:2606.08621 (WINE 2026) \cite{clw1,clw2,wine}. Their results leave
+open how well a randomized mechanism can perform when its output may
+be anywhere in the ambient space and its law may depend arbitrarily on
+agent labels and absolute coordinates.
+
+For two agents, the lower bound comes from averaging actual incentive
+constraints over finite grids of centers and radii. A pointwise inequality can
+then certify a ratio for every report-indexed law. Its tight outcomes determine
+the radius of a sphere in the perpendicular bisector and the probability of using
+it. Theorem~\ref{thm:spectrum} gives the resulting curve, including the case
+of line-valued reports and outcomes.
+
+Equal replication transfers the two-agent bound to every even population.
+Unequal replication gives an odd-population bound at $p=2$ and, with separate
+incentive multipliers for the two endpoints, the lower bound $739/625$ at
+three agents. The planar upper bound uses uniformly rotated coordinate-wise
+median at weight $23/343$ and CRD otherwise. Two explicit triangles bound the
+gain possible from optimizing this weight by less than $0.000003$.
+Theorems~\ref{thm:three} and~\ref{thm:integral} give the three-agent
+bounds. Theorem~\ref{thm:fourth} gives the uniform CRD estimate at $p=4$.
+
+\subsection{Model and mechanisms}\label{sec:model}
+
+Let $d\ge1$ and $n\ge2$. For $X=(x_1,\ldots,x_n)\in(\R^d)^n$ set
+\[
+ C_p(X,y)=\left(\frac1n\sum_{i=1}^n\norm{x_i-y}^p\right)^{1/p},
+ \qquad C_\infty(X,y)=\max_i\norm{x_i-y},
+ \qquad O_p(X)=\min_y C_p(X,y).
+\]
+The norm on locations is Euclidean throughout. Each minimum exists
+by continuity and coercivity. A mechanism assigns a probability law on
+$\R^d$ to each labeled report profile. It is strategyproof in
+expectation (SP) if, for every agent $i$, profile $X$, and report $z$,
+\[
+ \E_{Y\sim M(X)}\norm{Y-x_i}
+ \le \E_{Y'\sim M(z,X_{-i})}\norm{Y'-x_i}.
+\]
+The approximation ratio is the least $R$ such that
+$\E_{Y\sim M(X)} C_p(X,Y)\le R O_p(X)$ at every profile, and is infinite
+if no finite $R$ exists. Finite ratio requires unanimity on constant
+profiles and makes each outcome law integrable. At $p=\infty$ this is
+the ex-post maximum-cost objective $\E\max_i\norm{Y-x_i}$. Write
+$R^*_{n,p}(d)$ for the infimum of the ratios of SP rules in $\R^d$.
+
+Random dictatorship (RD) chooses a uniformly random report. Centroid
+random dictatorship (CRD) uses the centroid with probability $1/2$
+and RD otherwise. A misreport by a vector of length $\ell$ shifts the
+centroid by $\ell/n$, so the possible gain from that branch is at most
+$\ell/(2n)$. The deviator's RD branch contributes exactly $\ell/(2n)$
+in extra cost. Thus CRD is SP. In the plane, coordinate-wise median
+(CM) chooses the scalar order statistic of rank $\lceil n/2\rceil$ in
+each coordinate. For fixed other reports, the scalar outcome is the
+agent's coordinate clipped to an interval whose endpoints are fixed
+by those reports, allowing unbounded endpoints. Truth minimizes both
+coordinate errors and hence Euclidean distance. Uniformly rotated CM
+(URCM) samples a uniformly random rotation of the coordinate frame.
+Since every fixed-frame rule is SP, URCM and any report-independent
+mixture of SP rules are SP.
+
+\subsection{Comparison with prior work}\label{sec:related}
+
+Write $D_p=2^{1-1/p}$ with $D_\infty=2$, and $q_n=1-1/n$. In CLW v1,
+Theorem~1 gives the sharp population-uniform planar CM factors
+$\sqrt2$ for $1\le p\le2$ and $D_p$ for $2\le p\le\infty$.
+Balanced even profiles attain both uniform factors. Goel and
+Hann-Caruthers give optimality within the deterministic anonymous
+planar SP class. For $p\ge2$ they bound CM's uniform ratio between
+$D_p$ and $2^{3/2-2/p}$ and conjecture equality at the lower
+endpoint \cite{goel}. Hastings gives the sharp planar
+$2^{1-1/\max(p,q)}$ bound for spatial $\ell_q$, with
+dimension-independent bounds in higher dimensions \cite{hastings}.
+
+CLW v1 Theorem~2 gives the uniform URCM upper bounds $G_p$ below $2$
+and $D_p$ from $2$ onward, where
+\[
+ G_p=2\left[\frac{\Gamma((p+1)/2)}{\sqrt\pi\,\Gamma(1+p/2)}\right]^{1/p}.
+\]
+Here $G_1=4/\pi$, $G_2=\sqrt2$, and $G_p<\sqrt2$ for $p<2$ because
+$G_p=2\norm{\cos\Theta}_{L_p}$ for uniform angle $\Theta$. Barak also
+gives $4/\pi$ at $p=1$ and a matching lower bound when outputs must be
+reported locations \cite{barak}. The strict-majority odd profiles in
+CLW v1 Lemma~6 prove asymptotic sharpness for $2\le p<\infty$ and
+uniform sharpness at infinity. The fixed-population lower expression
+$D_p(1-1/n)^{1/p}$ in that lemma cannot extend literally to every even
+$n$ at infinity: the two-agent value is $1+2\sqrt2/\pi$, as shown in
+Section~\ref{sec:clusters}.
+
+CLW v1 Theorem~3 gives the CRD upper bounds
+\begin{equation}\label{eq:clw-crd}
+ \alpha_p(\CRD)\le
+ \begin{cases}
+ \tfrac12 q_n^{2/p-1}(2^{2/p-1}+2^{1/p}),&1\le p\le2,\\
+ \tfrac12((2q_n)^{1-2/p}+D_p),&2\le p\le\infty.
+ \end{cases}
+\end{equation}
+Their bounds at $p=1,\infty$ are respectively $2-2/n$ and $2-1/n$
+and are tight for each $n\ge2$. In the maximum-cost example of v1
+Lemma~9, the expected cost for a unit segment is
+$1/2+(1-1/n)/2=1-1/(2n)$, yielding the stated factor since the optimum
+is $1/2$. At $p=2$ they prove $A$ is tight for CRD at even $n$. For
+two agents their CRD ratio is exactly $(1+D_p)/2$ at every $p$.
+The crossover near $1.6$ compares large-population upper guarantees
+for particular mechanisms. An expected squared-cost guarantee, such
+as in the least-squares literature \cite{feldman}, gives an upper
+bound on an expected root by Jensen's inequality.
+
+The June 28 revision \cite{clw2} states \eqref{eq:clw-crd} in every finite
+Euclidean dimension and gives the URCM lower bound
+\[
+ H_p=\frac{2^{3-1/p}}{\pi}\int_0^{\pi/4}
+ (\cos^p t+\sin^p t)^{1/p}\,dt,\qquad 1\le p\le2.
+\]
+It states uniform equality at $1,2,\infty$. Song subsequently gives
+the matching $H_p$ upper bound for $1<p<2$, using the same expected
+realized norm and odd profiles for sharpness \cite{song}. We use
+URCM only as a component of fixed mixtures and in two-location
+calculations. CLW v2 Theorems~4 and~5 give sharp uniform factors $2$
+for planar CM and URCM across symmetric monotone norm objectives.
+Theorem~6 gives the sharp $2-1/n$ for CRD across that objective class
+in nontrivial real normed spaces. Both versions call for
+mechanism-independent randomized lower bounds, sharper analyses or
+tight instances for URCM and CRD, and extensions across dimensions
+and spatial norms. The present results address these directions for
+Euclidean distance, with specific population and exponent scopes.
+
+For the sum objective, Jia proves fixed-population deterministic
+anonymous median optimality in finite dimension, and obtains a
+large-population result without anonymity \cite{jia}. Lin proves
+planar deterministic optimality without anonymity for every $n\ge3$,
+with CM ratio $\sqrt{2(n^2+1)}/(n+1)$ at odd $n$ and $\sqrt2$ at
+even $n\ge4$ \cite{lin}. Our sum-cost lower bound allows arbitrary
+randomized laws. For two agents on the real line with line-valued
+outputs, Feigenbaum, Sethuraman, and Ye study the Left--Right--Middle
+lottery, which coincides with two-agent CRD. Their preprint's
+Theorem~4 covers shift- and scale-invariant strategies, and the
+published work states line optimality \cite{fsy}. Projecting an
+ambient lottery onto the line can change the relative cost of a
+truthful report and a deviation.
+
+For ex-post maximum cost, Gomes, Klumper, Sch\"afer, and Schl\"oter
+construct the full-radius orthogonal sphere mechanism for two agents in
+$\R^d$, $d\ge2$, and prove its $\sqrt2$ guarantee
+\cite[Definition~3.10 and Theorem~3.11]{gomes}. They also prove the
+asymptotic lower bound $1+\sqrt{d/(2(d+1))}$ and use outward derivatives
+under translation and scale invariance in their analysis of output
+augmentation \cite[Section~4.1.2]{gomes}. Nguyen, Perotin, and Simon
+give the planar square lottery and its matching lower bound under
+similarity invariance. Their planar upper bound for general $n$ is
+$2-(3-\sqrt2)/(n+2)$ \cite[Theorems~3, 6, and~7]{nguyen}.
+
+Barak and Talgam-Cohen give a planar asymptotic ex-post lower bound
+of $1+(1+2\sqrt7)/(6\sqrt3)$ and separately study the ex-ante objective
+$\max_i\E\norm{Y-x_i}$ \cite[Theorem~13]{baraktc}. Hastings and Ivkov
+obtain a maximum-cost lower bound tending to $2$ across dimensions
+and populations \cite{hastingsivkov}. We use the earlier maximum-cost
+potential in Lemma~\ref{lem:infty-dual}. Finite averaging removes the
+invariance hypothesis. The new finite-exponent analysis identifies both
+transition points and the intermediate radius and mixing probability.
+
+\section{The exact two-agent spectrum}\label{sec:two}
+
+\begin{theorem}[Two-agent spectrum]\label{thm:spectrum}
+Let $1\le p\le\infty$ and $D=D_p=2^{1-1/p}$, with $D_\infty=2$. For every finite $d\ge2$,
+\[
+ R^*_{2,p}(d)=
+ \begin{cases}
+ (1+D)/2, & 1\le D\le 5/3,\\[2pt]
+ (8D-4+\sqrt{8(2-D)(D+1)})/9, & 5/3<D<\sqrt2+1/2,\\[2pt]
+ \sqrt2, & \sqrt2+1/2\le D\le2.
+ \end{cases}
+\]
+CRD attains the first branch. Random dictatorship mixed with a uniform
+perpendicular-bisector sphere lottery attains the second. The full-radius
+sphere lottery attains the third and is the square lottery when $d=2$.
+On the line $R^*_{2,p}(1)=(1+D)/2$ for every $1\le p\le\infty$,
+attained by CRD. All lower bounds allow arbitrary labeled SP mechanisms.
+\end{theorem}
+
+Fix a unit vector $e$ and normalize the reports to $-e,e$. For an
+arbitrary outcome $y$ let
+\[
+ d_\pm=\norm{y\mp e},\quad s=\frac{d_++d_-}{2},\quad
+ t=\frac{|d_+-d_-|}{2},\quad
+ c_p(y)=C_p((-e,e),y).
+\]
+The triangle and reverse triangle inequalities imply $s\ge1$,
+$0\le t\le1$, and $s\ge\norm{y}$. The power-mean inequality gives
+$c_p\ge s$, with the same conclusion at infinity. The midpoint
+attains the optimum $1$. Thus the distances $s+t,s-t$ capture the
+objective for all outcomes, including those off the report line.
+
+For $0<h<1$ define
+\[
+ s_h(y)=\frac12\sum_{\sigma=\pm1}\norm{(1+h)y-(1-h)\sigma e},
+ \qquad g_h(y)=\frac{s_h(y)-s(y)}h,
+ \qquad g(y)=\lim_{h\downarrow0}g_h(y).
+\]
+Convexity in $h$ implies $g_h(y)$ decreases to the right derivative
+as $h\downarrow0$. Away from the two reports the derivative of the
+$\sigma$ term has numerator $(y-\sigma e)\cdot(y+\sigma e)
+=\norm y^2-1$. Since $\norm y^2=s^2+t^2-1$, we obtain
+\begin{equation}\label{eq:g}
+ g(y)=\frac{\norm y^2-1}{2}\left(\frac1{d_+}+\frac1{d_-}\right)
+     =\frac{s(s^2+t^2-2)}{s^2-t^2}.
+\end{equation}
+At $y=\pm e$, the derivatives of the zero and nonzero norm terms
+are respectively $2$ and $0$, so $g=1$. At $y=0$, $g=-1$.
+Related outward derivatives appear in Gomes et al. and Nguyen et
+al. \cite{gomes,nguyen}.
+
+The factor-revealing program minimizes $\int c_p\,d\mu$ over
+probability measures with finite first moment satisfying
+$\int g\,d\mu\ge0$. A dual certificate has the form
+\begin{equation}\label{eq:dual}
+ c_p(y)\ge a+b g(y)\quad\text{for every }y,\qquad b\ge0.
+\end{equation}
+The next lemma establishes the lower bound directly from
+strategyproofness for arbitrary report-indexed laws.
+
+\subsection{Finite averaging of incentive constraints}
+
+\begin{lemma}\label{lem:averaging}
+Suppose the realized ratio for reports $((z-r)e,(z+r)e)$ and outcome
+$Y$ is $h_0((Y-ze)/r)$, where $h_0$ is continuous and $h_0(y)\ge\norm y$.
+Let $g_\sigma$ be the right derivative at zero of
+$d_{\sigma,h}(y)=\norm{(1+h)y-(1-h)\sigma e}$, so $g=(g_++g_-)/2$.
+If $b_\pm\ge0$, $B=b_++b_-<1$ and
+\[
+ h_0(y)\ge a+b_+g_+(y)+b_-g_-(y)\quad\text{for every }y\in\R^d,
+\]
+every SP pair rule has worst-case ratio at least $a$. In particular,
+\eqref{eq:dual} suffices when $b<1$, by taking $b_+=b_-=b/2$.
+Only collinear reports enter the proof. The laws may depend arbitrarily
+on the labels and coordinates of those reports.
+
+\end{lemma}
+
+\begin{proof}
+Suppose the ratio is finite, say $R$. For real $z$ and $r>0$, let
+$\mu_{z,r}$ be the law of $(Y-ze)/r$ at the labeled profile
+$((z-r)e,(z+r)e)$. Its $h_0$ integral is at most $R$. For rational
+$h\in(0,1)$ use radii $r_k=(1+h)^k$, $k=0,\ldots,N$. If endpoint
+$\sigma\in\{-1,1\}$ exaggerates outward by $2hr_k$, the new center
+and radius are $z+\sigma hr_k$ and $r_{k+1}$. Dividing the resulting
+SP inequality by $r_k$ therefore gives
+\begin{equation}\label{eq:signed-sp}
+ \int\norm{y-\sigma e}\,d\mu_{z,r_k}(y)
+ \le\int\norm{(1+h)y-(1-h)\sigma e}\,
+             d\mu_{z+\sigma hr_k,r_{k+1}}(y).
+\end{equation}
+The true endpoint in both distance calculations is $(z+\sigma r_k)e$.
+
+Choose a rational grid step $\Delta>0$ so that every $hr_k/\Delta$
+for $k<N$ is integral. Average each signed inequality over the centers
+$z=j\Delta$ for $-L\le j\le L$. Denote the unshifted average of the laws
+at level $k$ by $\nu_k$. Every right-hand integral in \eqref{eq:signed-sp}
+is at most $(1+h)R+1$ since $\norm y\le h_0(y)$. Shifting its index set
+changes at most $2J$ terms, with $J=\max_{k<N}hr_k/\Delta$. Thus replacing
+each shifted average by the unshifted one costs at most
+$\eta=2J((1+h)R+1)/(2L+1)$.
+
+Put $S=\sum_\sigma b_\sigma d_\sigma$ and
+$G_h=\sum_\sigma b_\sigma(d_{\sigma,h}-d_\sigma)/h$.
+Weighting the two inequalities by $b_\sigma$ gives
+$\int S\,d\nu_k\le\int(S+hG_h)\,d\nu_{k+1}+B\eta$.
+Summing over $k=0,\ldots,N-1$ telescopes the $S$ terms. Since
+$0\le S(y)\le B(\norm y+1)$,
+\begin{equation}\label{eq:telescoping}
+ \frac1N\sum_{k=1}^N\int G_h\,d\nu_k
+ \ge-\frac{B(R+1)}{Nh}-\frac{B\eta}{h}.
+\end{equation}
+For every $\epsilon>0$, some dyadic $h\in(0,1)$ gives
+$h_0\ge a+G_h-\epsilon$ everywhere. Indeed,
+$|G_h|\le B(\norm y+1)$ and $B<1$, so the bound holds outside a fixed
+ball for all $h$. Inside that ball the continuous functions
+$a+G_h-h_0$ decrease along dyadic $h\downarrow0$ to a function at most zero,
+by convexity of $d_{\sigma,h}$ in $h$. Their closed superlevel sets at
+$\epsilon$ are nested compact sets with empty intersection. This includes
+the two report atoms. Integrate the uniform bound, apply
+\eqref{eq:telescoping}, and let $L\to\infty$ at fixed $N,h$, then
+$N\to\infty$ at fixed $h$, and finally $\epsilon\downarrow0$.
+This proves $R\ge a$ using finite profile averages at every stage.
+
+\end{proof}
+
+\subsection{A certificate for small exponents}
+
+\begin{lemma}\label{lem:finite-dual}
+Let $1<C\le\varphi=(1+\sqrt5)/2$ and $b=(C-1)/2$. For the
+coordinates above,
+\begin{equation}\label{eq:finite-dual}
+ \max\{s,C(s+t)/2\}\ge 1+b+b g(y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $s=t=1$ both sides equal $C$. For $s=1$ and $t<1$ we have
+$g=-1$, so $s$ suffices. For $s>1$ rewrite \eqref{eq:g} as
+\[
+ 1+g=(s-1)\frac{s^2+2s+t^2}{s^2-t^2},\qquad
+ v=\frac{1-2b}{1+2b}.
+\]
+Here $0<v<1$. If $t\le vs$, then
+\begin{align*}
+ \frac{s^2-t^2}{s^2+2s+t^2}
+ &=\frac{1-(t/s)^2}{1+2/s+(t/s)^2}
+ \ge\frac{1-v^2}{3+v^2}
+ =\frac{2b}{1+2b+4b^2}\ge b.
+\end{align*}
+The last inequality is $4b^2+2b\le1$, equivalent to
+$C^2-C\le1$. This gives $s\ge1+b(1+g)$. For $vs\le t\le1$,
+consider the slack $C(s+t)/2-1-b(1+g)$ as a function of $t$ at
+fixed $s$. It is concave because
+\[
+ 1+g=(s-1)\left(-1+\frac{2s^2+2s}{s^2-t^2}\right)
+\]
+and the reciprocal on the right is convex for $0\le t<s$.
+The slack is nonnegative at $t=vs$, where $C(s+t)/2=s$.
+At $t=1$, $g=s$, and the slack is $(s-1)/2$. Concavity gives
+nonnegative slack throughout the interval.
+\end{proof}
+
+\begin{theorem}\label{thm:finite-two}
+For two agents and any finite $d\ge1$, the optimal SP approximation
+factor is $(1+D_p)/2$ for $1\le p\le p_*$, where
+$p_*=\log 2/\log(2/\varphi)$. For finite $p>p_*$ the same model
+has lower bound $(1+\varphi)/2$.
+\end{theorem}
+
+\begin{proof}
+The power mean and its larger summand give $c_p\ge s$ and
+$c_p\ge D_p(s+t)/2$. For $1<p\le p_*$ we have $1<D_p\le\varphi$,
+so Lemma~\ref{lem:finite-dual} gives \eqref{eq:dual} with
+$b=(D_p-1)/2<1$ and $a=1+b$. Lemma~\ref{lem:averaging} gives the
+lower bound. At $p=1$, $c_1\ge1$ suffices with $b=0$.
+Two-agent CRD places mass $1/2$ at the midpoint and mass $1/4$ at
+each endpoint. Its normalized cost is $1$ at the midpoint and
+$D_p$ at each endpoint. This attains $a$ and gives $\E g=0$ in
+the factor-revealing program. For $p>p_*$, $c_p\ge c_{p_*}$
+pointwise and the normalized benchmark stays $1$, so the lower
+bound at $p_*$ continues to hold.
+\end{proof}
+
+\subsection{The maximum-cost potential}
+
+\begin{lemma}\label{lem:infty-dual}
+The two-agent maximum cost satisfies $c_\infty\ge\sqrt2+g/2$.
+\end{lemma}
+
+\begin{proof}
+We give the maximum-cost potential inequality of Nguyen et al.
+\cite[Theorem~7]{nguyen} in the present coordinates. Put
+$u=s+t$ and $v=s-t$. Then $u\ge1$ and $|u-2|\le v\le u$.
+For $v>0$,
+\[
+ g=\frac{(u+v)(u^2+v^2-4)}{4uv}.
+\]
+At fixed $u$ the $v$ derivative has the sign of
+$2v^3+uv^2+4u-u^3$, which increases with $v$. The maximum of
+$g$ on the allowed interval occurs at an endpoint, allowing
+an endpoint limit. At $v=u$, $g=u-2/u$. At $v=|u-2|$ it is
+$-1$ for $u<2$ and $u-1$ for $u>2$. At $u=2,v=0$, $g$ is $1$
+by its atom definition and the right limit in $v$ is $0$.
+Each lower-endpoint value is at most $u-2/u$. Thus
+$c_\infty-g/2\ge u/2+1/u\ge\sqrt2$.
+\end{proof}
+
+\begin{corollary}\label{thm:infty-two}
+At maximum cost the unrestricted two-agent optimum in the plane is $\sqrt2$.
+The same lower bound holds in every finite Euclidean dimension.
+\end{corollary}
+\begin{proof}
+Lemmas~\ref{lem:averaging} and~\ref{lem:infty-dual} give the lower bound
+with $b=1/2$. The square lottery attains it in the plane
+\cite[Theorem~6]{nguyen}.
+\end{proof}
+
+\subsection{Reduction to endpoints at each radius}
+
+\begin{lemma}\label{lem:chord}
+For $2\le p\le\infty$, fixed $s>1$ and any $b\ge0$, the minimum of
+$c_p-bg$ over $0\le t\le1$ is attained at $t=0$ or $t=1$.
+\end{lemma}
+\begin{proof}
+For finite $p$ put $H(q)=(((1+q)^p+(1-q)^p)/2)^{1/p}$, so that
+$c_p=sH(t/s)$. We have $H'(0)=0$ and
+\[
+ H''(q)=(p-1)(1-q^2)^{p-2}H(q)^{1-2p},\qquad 0\le q<1 .
+\]
+Indeed, for $S=H^p$ one has
+$SS''-(1-1/p)(S')^2=p(p-1)(1-q^2)^{p-2}$ by expansion.
+Both factors depending on $q$ in $H''$ are nonincreasing since $H'\ge0$.
+For $0\le v\le1$, the function $H(vx)-v^2H(x)$ therefore has second
+derivative $v^2(H''(vx)-H''(x))\ge0$ and first derivative zero at $x=0$.
+Taking $x=1/s$, $v=t$ yields
+\[
+ c_p(s,t)\ge (1-t^2)c_p(s,0)+t^2c_p(s,1).
+\]
+For $p=\infty$, the same inequality follows from $c_\infty=s+t$.
+In the other direction, putting $z=t^2$ in \eqref{eq:g} gives
+\[
+ (1-z)(s-2/s)+zs-g=\frac{2z(1-z)}{s(s^2-z)}\ge0.
+\]
+Subtracting $bg$ gives a lower bound by the chord between the two
+endpoint values of $c_p-bg$.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:spectrum}]
+Write $D=D_p$. On the bisector $t=0$ one has
+$c_p-bg=P_b(s)=(1-b)s+2b/s$. At $t=1$, $s>1$, one has $g=s$.
+Retaining the larger distance gives $c_p\ge D(s+1)/2$, so
+$c_p-bg\ge D-b$ whenever $b\le D/2$. At $s=1$, $t<1$, one has
+$g=-1$ and $c_p\ge1$. Finally the report atoms have $g=1$, $c_p=D$.
+By Lemma~\ref{lem:chord}, for $p\ge2$ it suffices to find $0\le b<1$,
+$b\le D/2$, such that $P_b(s)\ge a$ for $s\ge1$ and $D-b\ge a$.
+
+For $D\le5/3$, take $b=(D-1)/2$ and $a=1+b=D-b$. Since $b\le1/3$,
+\[
+ P_b(s)-P_b(1)=(s-1)((1-b)s-2b)/s\ge0 .
+\]
+This also gives $P_b(1)=a$. The range $1\le p<2$ is covered by
+Theorem~\ref{thm:finite-two} since $D_2=\sqrt2<\varphi$.
+
+For the middle branch, define $u$ by
+\[
+ D=\frac{u^2+4u}{u^2+2},\qquad
+ b=\frac{u^2}{u^2+2},\qquad a=\frac{4u}{u^2+2}.
+\]
+The map $u\mapsto D$ sends $[1,\sqrt2]$ onto $[5/3,\sqrt2+1/2]$
+and has derivative $4(2-u)(1+u)/(u^2+2)^2>0$ there. We have
+$D-b=a$, $0\le b\le D/2$, $b<1$, and
+\begin{equation}\label{eq:perpslack}
+ P_b(s)-a=\frac{2(s-u)^2}{s(u^2+2)}.
+\end{equation}
+Moreover $9a-8D+4=4(2-u)(1+u)/(u^2+2)>0$ and its square equals
+$8(2-D)(D+1)$. This selects the stated square-root branch.
+For $D\ge\sqrt2+1/2$, take $u=\sqrt2$, $b=1/2$, $a=\sqrt2$.
+Equation~\eqref{eq:perpslack} still holds, and $D-b\ge a$.
+These choices agree at both transitions. Lemma~\ref{lem:averaging}
+applies in each case with $b_+=b_-=b/2$.
+
+On the real line every outcome lies either on the report segment
+($s=1$) or on its extension ($t=1$). For all $p$ and $b=(D-1)/2$,
+the segment interior gives $c_p-bg\ge1+b$, the atoms give $D-b=1+b$,
+and the extension gives at least $D-b$ by the larger-distance bound.
+This proves the line lower bound with the same averaging lemma.
+\end{proof}
+
+\subsection{The optimal sphere radius and mixing probability}
+
+\begin{proof}[Attainment in Theorem~\ref{thm:spectrum}]
+In dimension $d\ge2$ take $u=1$ in the first branch, $u$ as above in the
+middle branch and $u=\sqrt2$ in the last. Set
+\[
+ k=\sqrt{u^2-1},\qquad \lambda=\frac{2-u^2}{u+2-u^2}.
+\]
+For distinct reports with midpoint $m$ and half-distance $r$, use RD
+with probability $\lambda$. Otherwise return $m+krU$, with $U$
+uniform on the unit sphere perpendicular to the report segment.
+For coincident reports return their location. At $u=1$ this is CRD.
+At $u=\sqrt2$ this is the orthogonal sphere lottery of Gomes et al.,
+including the planar square lottery \cite{gomes,nguyen}.
+
+First consider the plane. Fix the other report at zero, let $x\ne0$
+be the true location and $z$ the variable report. For a quarter-turn $J$
+the sphere outcomes are $B_\pm z=(I\pm kJ)z/2$. Their mean distance to
+$x$ is convex in $z$. At $z=x$ both residual norms equal $u\norm x/2$.
+Since $B_\pm^TB_\pm=u^2I/4$ and $(B_++B_-)/2=I/2$, the gradient of the
+mean distance there is $(u-2/u)x/(2\norm x)$. The RD cost is
+$(\norm{x-z}+\norm x)/2$, whose subdifferential at truth contains the
+ball of radius $1/2$. By direct substitution
+\[
+ 0\le\lambda\le1,\qquad \lambda+(1-\lambda)(u-2/u)=0 .
+\]
+Thus zero belongs to the mixed subdifferential, and truth is a global
+minimizer. At $x=0$ the truthful cost vanishes. Symmetry gives the
+same conclusion for the second agent.
+
+In higher dimension compare any deviation to its cost in a two-plane
+containing $x,z$. For $z\ne0$ the squared distance to the sphere
+outcome is $A_0-T$, where
+\[
+ A_0=\norm{z/2-x}^2+k^2\norm z^2/4,\qquad T=k\norm z\langle x,U\rangle .
+\]
+Here $\E T=0$ and $|T|\le L=k\norm z\,\norm{\operatorname{proj}_{z^\perp}x}$.
+For $L>0$ the chord of the square root on $[A_0-L,A_0+L]$ gives
+\[
+ \E\sqrt{A_0-T}\ \ge\ (\sqrt{A_0-L}+\sqrt{A_0+L})/2 .
+\]
+The right side is the planar sphere cost, since the planar sign is uniform. At $L=0$, in particular at
+truth, the two costs agree. They also agree at $z=0$, and RD costs
+agree for all $z$. Every deviation therefore costs at least as much as
+the truthful report.
+
+In normalized coordinates the reports cost $D$ and the sphere costs
+$u$. In the middle branch the dual is tight on both supports, with
+$g=1$ and $g=u-2/u$, respectively. The mixing identity gives $\E g=0$,
+hence expected cost $a$. The outer branches give $(1+D)/2$ and
+$\sqrt2$ directly. On the line CRD gives $(1+D)/2$ throughout.
+\end{proof}
+
+For example, at $p=4,8$ the middle-branch optima are enclosed by
+$[1.34079791,1.34079792]$ and $[1.40133420,1.40133421]$.
+The $p=4$ value is strictly below the two-agent CRD factor
+$(1+8^{1/4})/2$.
+
+\section{Population size at \texorpdfstring{$p=2$}{p=2}}\label{sec:l2}
+
+\begin{lemma}\label{lem:replication}
+Fix an SP rule for $k+m$ agents, where $k,m\ge1$. Repeating the
+first virtual agent's report $k$ times and the second's $m$ times
+in fixed label blocks induces an SP two-agent rule. When $k=m$,
+its approximation ratio is at most the original rule's ratio at
+any $p$.
+\end{lemma}
+
+\begin{proof}
+Switch the reports of the deviating virtual agent's copies one
+at a time. For each switch the next copy still reports the
+original location. Its SP constraint compares expected distances
+to that same location across the switch, so the inequalities
+telescope. With balanced multiplicities the normalized social
+costs agree at every outcome, and so do their optima.
+\end{proof}
+
+Consequently $R^*_{n,p}(d)\ge R^*_{2,p}(d)$ at every even $n$ and
+every exponent, with the right-hand side given by Theorem~\ref{thm:spectrum}.
+
+\begin{theorem}\label{thm:l2}
+In every finite Euclidean dimension the optimal uniform SP factor
+at $p=2$ is $A=(1+\sqrt2)/2$. The fixed-population optimum is $A$
+for each even $n\ge2$. For odd $n\ge3$ it is at least
+$A\sqrt{n/(2\lceil n/2\rceil)}$.
+\end{theorem}
+
+\begin{proof}
+Let $\bar x$ be the centroid and $V=n^{-1}\sum_i\norm{x_i-\bar x}^2$.
+On nonconstant profiles $V>0$. Expanding the squares gives
+\begin{equation}\label{eq:variance}
+ C_2(X,y)^2=V+\norm{y-\bar x}^2.
+\end{equation}
+In particular $O_2=\sqrt V$. The CRD ratio at the profile is
+\begin{equation}\label{eq:l2-crd}
+ \frac12+\frac1{2n}\sum_{i=1}^n\sqrt{1+\norm{x_i-\bar x}^2/V}
+ \le A
+\end{equation}
+by Jensen's inequality. Equality holds precisely when all reports
+have the same distance from their centroid. Balanced two-location
+profiles attain it for even $n$, and planar regular polygons attain
+it for every $n\ge3$. Since $D_2=\sqrt2<\varphi$, the matching lower
+bound at even $n$ follows from Theorem~\ref{thm:finite-two} and
+Lemma~\ref{lem:replication}. This also gives the uniform optimum.
+
+For odd $n$ take $k=\lfloor n/2\rfloor$ and $m=\lceil n/2\rceil$.
+On normalized endpoints $-e,e$, the replicated optimum is
+$2\sqrt{km}/n$ by \eqref{eq:variance}. At each $y$ the replicated
+cost is at least $\sqrt{2k/n}\,c_2(y)$ since each endpoint
+has mass at least $k/n$. Hence a bound $R$ for the original rule
+implies the induced SP rule has ratio at most $R\sqrt{2m/n}$
+on the normalized two-agent profiles and, by rescaling the
+inequality, on all distinct pairs. Theorem~\ref{thm:finite-two}
+then gives the claimed bound.
+\end{proof}
+
+\section{Three planar agents at root-mean-square cost}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+For three planar agents at $p=2$,
+\[
+ 739/625=1.1824\ \le\ R^*_{3,2}(2)\ <\ 1.198790 .
+\]
+The lower bound holds in every finite dimension. In the plane, URCM at
+weight $23/343$ mixed with CRD attains the upper guarantee. Its worst-case
+ratio is within $0.000003$ of the infimum over fixed mixtures of these two
+rules. The exact unrestricted optimum remains open.
+\end{theorem}
+
+\subsection{A signed certificate for one and two replicas}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:three}]
+Apply Lemma~\ref{lem:replication} with one copy at $-e$ and two at $e$.
+Keep the sign in $\tau=(d_--d_+)/2$, so $d_\pm=s\mp\tau$, $|\tau|=t$.
+The centroid is $e/3$ and the optimal mean squared distance is $8/9$.
+Consequently the realized ratio on the normalized profile is
+\[
+ h_0(y)=\sqrt{\tfrac98(s^2+\tau^2-\tfrac23s\tau)}
+       =\sqrt{s^2+(s-3\tau)^2/8}\ge s\ge\norm y .
+\]
+Take $a=739/625$, $b_+=21167/10^6$ and $b_-=274820/10^6$.
+At the report atoms the claimed dual inequality reduces to
+$a+2b_+\le\sqrt{3/2}$ and $a+2b_-\le\sqrt3$, respectively.
+Off the atoms $g_\pm=(s^2+\tau^2-2)/(s\mp\tau)$. Change variables to
+$x=1/s$, $v=(1+\tau)/2$, $z=x(2v-1)$ and $E=1-z^2$.
+After multiplication by $xE>0$, the squared left side of the proposed
+dual minus its squared right side is the polynomial
+\begin{align}
+ Q(x,v)&=\tfrac98(1+z^2-2z/3)E^2 \notag\\
+ &\quad-\big[axE+(1+z^2-2x^2)\{b_+(1+z)+b_-(1-z)\}\big]^2 .
+ \label{eq:bernstein}
+\end{align}
+Since the left side before squaring is nonnegative, $Q\ge0$ suffices.
+
+Here is the finite certificate for the entire square $[0,1]^2$.
+The degree in each variable is at most six. Let
+$B_j(t)=\binom6j t^j(1-t)^{6-j}$ and $M_{ij}=B_j(i/6)$ for
+$0\le i,j\le6$. With $V_{ij}=Q(i/6,j/6)$, solve $MNM^T=V$ over the
+rationals. Polynomial interpolation makes $N$ the tensor Bernstein
+coefficient matrix. If all coefficients are nonnegative, then $Q\ge0$ on
+that box by nonnegativity of the basis. Otherwise bisect one coordinate,
+starting with $x$ and alternating at each level. On a coefficient row
+or column $(c_j)$, form successive rows $c^{(m+1)}_j=
+(c^{(m)}_j+c^{(m)}_{j+1})/2$ starting at $c^{(0)}=c$. The two outer
+edges of this triangle, read in increasing parameter order, are the
+Bernstein coefficients on the respective child intervals (midpoint
+de Casteljau subdivision). The exact recurrence in
+\path{scripts/certificates.py} terminates with 13 nonnegative rectangles,
+at maximum depth 12. It includes the limiting edge $x=0$. Since
+$b_++b_-<1$, Lemma~\ref{lem:averaging} gives the stated lower bound.
+\end{proof}
+
+The multipliers can be located by a finite linear program with columns
+$s=1+i/6$ ($0\le i\le12$), $\tau=j/30$ ($-30\le j\le30$). Give
+each column cost $h_0$ rounded down to a multiple of $10^{-12}$.
+Minimize expected cost over distributions with $\E g_\pm\ge0$.
+The active columns have $s=1$ and $\tau=1,-1,17/30$. The verifier solves
+the corresponding primal and dual systems, checks nonnegative masses
+and all 793 dual inequalities, and obtains the same objective
+$141889862787821/120000000000000$ on each side.
+Inequality~\eqref{eq:bernstein} supplies the separate continuum guarantee.
+
+\paragraph{A finite-profile comparison.}
+Take three equilateral unit vectors $u_i$ centered at zero. In addition to
+the central profile $(u_1,u_2,u_3)$ use the three profiles that replace a
+single $u_i$ by $4u_i$. On these four profiles, enforcing both directions
+of each available unilateral deviation gives exact optimum $\sqrt{6/5}$,
+even with all planar outputs allowed. Indeed, leaf $i$ has centroid $u_i$
+and optimal mean squared distance $5$. Its ratio at distance $r$ from $u_i$
+is $\sqrt{1+r^2/5}\ge(5+r)/\sqrt{30}$ by the tangent at $r=1$. SP at
+the central profile bounds each expected leaf distance from $u_i$ below
+by the corresponding central distance. Averaging the three leaf ratios
+thus gives at least $6/\sqrt{30}$, since $\norm{y-u_i}\ge1-u_i\cdot y$
+and $\sum_i u_i=0$. Assigning $0$ centrally and $2u_i$ at leaf $i$ attains
+the bound. The central deviator is indifferent, and an agent at $4u_i$
+would increase her distance from $2$ to $4$ by returning to the center.
+
+\subsection{Bounding the planar mixture over all triples}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:three}]
+Both components are SP by Section~\ref{sec:model}. For a nonconstant triple
+translate and scale to centroid zero and mean squared radius one, so the
+ratio at $y$ is $\sqrt{1+\norm y^2}$ by \eqref{eq:variance}. Write
+$x_i=Tu_i$ using the equilateral vectors above. Such a linear map exists
+because the only linear relation among the three $u_i$ is their zero sum.
+Since $\sum_i u_i u_i^T/3=I/2$, the squared singular values of $T$ are
+$1\pm\rho$, $0\le\rho\le1$.
+
+\emph{The CRD component.} The squared radii have the form $1+\rho z_i$,
+where $z_i$ are cosines of three equispaced angles in a singular basis.
+Their mean is zero and their mean square is $1/2$. We claim the CRD bound
+\[
+ C(\rho)=\tfrac12+\tfrac16\big(\sqrt{2+\rho}+2\sqrt{2-\rho/2}\big).
+\]
+Put $v=\sqrt{2+\rho z}$, $c=\sqrt{2-\rho/2}$, $m=\sqrt{2+\rho}$.
+The quadratic in $z$ given by
+$c+(v^2-c^2)/(2c)-(v^2-c^2)^2/(2c(m+c)^2)$ exceeds $v$ by
+\[
+ \frac{(v-c)^2(m-v)(m+v+2c)}{2c(m+c)^2}\ge0 .
+\]
+Its mean depends only on the two moments, which equal those of
+$1,-1/2,-1/2$. The quadratic agrees with $v$ at these three values.
+Equation~\eqref{eq:l2-crd} now gives $C(\rho)$, nonincreasing by
+differentiation.
+
+\emph{The URCM component.} Set $\psi=\sqrt{1-\rho^2}$, $q=\rho/(1+\psi)$,
+so $\rho=2q/(1+q^2)$. With a unit vertex on the horizontal axis,
+let $h(\phi)$ be the squared median projection of the equilateral
+vertices onto the direction at angle $\phi$. Ordering the three projected
+cosines gives $h(\phi)=\sin^2(\pi/6-\phi)$ on $[0,\pi/6]$.
+The function is even with period $\pi/3$ and $h(0)=1/4$. Write
+\[
+ h(\phi)=c_0+\sum_{j\ge1} c_j\cos(6j\phi),\quad
+ c_0=\tfrac12-\frac{3\sqrt3}{4\pi},\quad
+ c_j=\frac{6\sqrt3}{\pi(36j^2-4)}.
+\]
+Integration on $[0,\pi/6]$ gives $c_0$. For the other coefficients
+integrate $h''=2-4h$ twice by parts, using $h'(0+)=-\sqrt3/2$ and
+$h'(\pi/6)=0$. Absolute summability and continuity give the series
+pointwise, including the endpoints.
+
+For a uniformly distributed unit axis $v$, the squared median projection
+of $Tu_i$ equals $\norm{T^Tv}^2h(\phi-\delta)$, where $\phi$ is the
+angle of $T^Tv$ in a right singular basis and $\delta$ is the orientation
+of the first vertex. For $\rho<1$,
+$\norm{T^Tv}^2=(1-\rho^2)/(1-\rho\cos(2\phi))$ by the ellipse equation.
+The change of angle from $v$ to $\phi$ has inverse absolute Jacobian
+$\norm{T^Tv}^2/\psi$, since $|\det T|=\psi$. Thus uniform angular
+measure, weighted by the squared norm, becomes uniform measure times
+\[
+ W_\rho(2\phi)=\frac{(1-\rho^2)^{3/2}}{(1-\rho\cos(2\phi))^2}.
+\]
+The cosine moment of $W_\rho(\theta)$ at order $m\ge0$ is
+$q^m(1+m\psi)$. Indeed $W_\rho=P_q+\psi q\,\partial_q P_q$, where
+$P_q(\theta)=(1-q^2)/(1-2q\cos\theta+q^2)$ has cosine moments $q^m$
+by its geometric series. These moments decrease with $m$, since
+$1-q-q\psi=(1-q)^2/(1+q^2)\ge0$. Each mode $6j$ of $h$ samples mode
+$3j$ of $W_\rho$ and acquires the orientation factor $\cos(6j\delta)$.
+Since $c_j>0$, its contribution is at most $c_j K(q)$, where
+\[
+ K(q)=q^3(1+3\psi)=q^3\frac{4-2q^2}{1+q^2}.
+\]
+The expected squared median projection is at most $c_0+(1/4-c_0)K(q)$.
+Summing for the two axes and applying Jensen to $\sqrt{1+\norm Y^2}$
+bounds the URCM ratio by
+\[
+ U(q)=\sqrt{\tfrac32-
+       \left(\frac{3\sqrt3}{2\pi}-\tfrac12\right)(1-K(q))}.
+\]
+Continuity of the median and bounded convergence include the singular
+case $\rho=1$. Moreover $K'(q)=6q^2(1-q^2)(2+q^2)/(1+q^2)^2\ge0$,
+so $U$ is nondecreasing.
+
+For $w=23/343$ the ratio is at most $(1-w)C(\rho)+wU(q)$. On each of
+2048 equal closed intervals $[l,h]$ covering $[0,1]$, use
+$C(2l/(1+l^2))$ and $U(h)$. The verifier rounds square roots outward
+on the $10^{-12}$ lattice by integer square roots. It encloses $\pi$
+using $\pi/4=4\arctan(1/5)-\arctan(1/239)$ with consecutive
+12- and 13-term alternating sums. The largest interval upper bound lies
+in $[1.19878900,1.19878901]$. This covers collinear and repeated reports.
+Both mechanisms are unanimous on constant profiles.
+\end{proof}
+
+\begin{proof}[Accuracy of the mixing weight]
+On a nonconstant triple with two coincident reports, the component ratios
+are $C(1)$ and $\sqrt{3/2}$ by \eqref{eq:variance}. On the unit
+equilateral triangle CRD gives $C(0)$. Folding the frame angle by
+symmetry to $\theta$ uniform on $[0,\pi/6]$, URCM's squared output
+radius is
+\[
+ Z=\sin^2\theta+\sin^2(\pi/6-\theta)
+  =1-\tfrac{\sqrt3}{2}\cos(2\theta-\pi/6).
+\]
+Integration gives $\E Z=1-3\sqrt3/(2\pi)$ and
+$\operatorname{Var} Z=\tfrac34(\tfrac12+3\sqrt3/(4\pi)-9/\pi^2)$.
+The second derivative of $\sqrt{1+z}$ is at least $-1/4$ on $z\ge0$.
+Taylor's inequality at $\E Z$ therefore gives the equilateral URCM
+lower bound $L=\sqrt{1+\E Z}-\operatorname{Var}(Z)/8$.
+For each fixed $w\in[0,1]$, the worst-case ratio is at least
+\[
+ \max\{(1-w)C(1)+w\sqrt{3/2},\ (1-w)C(0)+wL\}.
+\]
+The verifier rounds all four profile bounds down. The resulting first
+line increases, the second decreases, and their intersection is interior
+with height strictly above $1.198787$. Together with the upper bound
+this proves the claimed accuracy within the fixed-mixture family.
+\end{proof}
+
+Appendix~\ref{app:additional} gives an elementary proof that the
+different weight $1/16385$ also improves strictly on CRD.
+
+\section{Three agents at sum cost}\label{sec:l1}
+
+\begin{theorem}\label{thm:integral}
+Let $A_0=(160,0)$, $B=(0,0)$, $C=(-70,100)$ and $P=(4,17)$.
+Every SP mechanism has $p=1$ ratio greater than $20017/20000=1.00085$
+on at least one of the planar triples $X=(A_0,B,C)$ and $X'=(P,B,C)$.
+\end{theorem}
+\begin{proof}
+Write $F_X(y)=\sum_i\norm{x_i-y}$ and take $\lambda=73/500$, $k=77/1000$.
+At $B$, the subgradient ball of the distance to $B$ absorbs the gradients
+of the other terms in $F_X(y)+\lambda\norm{A_0-y}$ precisely when
+\[
+ \norm{(1+\lambda)(1,0)+C/\norm C}\le1
+ \quad\Longleftrightarrow\quad (1+\lambda)\norm C\le140.
+\]
+The latter holds for both the stated tilt and tilt zero.
+Thus $O=\min F_X=160+\norm C$ and the tilted minimum is $O+160\lambda$.
+
+At $X'$ let $d=\norm P$, $f=\norm{P-C}$ and $O'=d+f$.
+The vector $P/d+(P-C)/f$ has norm less than $1-k$. Indeed,
+$d^2=305$, $f^2=12365$, $P\cdot(P-C)=-1115$, and
+$4(1115)^2>(2-(1-k)^2)^2d^2f^2$.
+Supporting the two fixed-report distances at $P$ and adding the distance
+to $P$ gives $F_{X'}(y)\ge O'+k\norm{y-P}$, with equality at $P$.
+
+If the larger profile ratio is $1+\epsilon<\infty$, the tilt at $X$
+forces $\E\norm{A_0-Y}\ge160-\epsilon O/\lambda$. After the first agent
+reports $P$, the growth at $X'$ and the triangle inequality bound her
+expected cost by $\norm{A_0-P}+\epsilon O'/k$. Therefore SP requires
+\[
+ \epsilon\ \ge\ \frac{160-\norm{A_0-P}}{O/\lambda+O'/k}
+ > \frac{17}{20000}.
+\]
+Rounding the norm in the numerator up and the two optima in the
+denominator up gives a rational lower estimate in
+$[0.00085388,0.00085389]$. The same supporting inequalities hold for
+outcomes in higher finite dimensions. The exact three-agent planar
+optimum at $p=1$ remains open.
+\end{proof}
+
+\section{A sharper CRD bound at \texorpdfstring{$p=4$}{p=4}}
+\label{sec:l4}
+
+\begin{theorem}\label{thm:fourth}
+In every finite Euclidean dimension and at every $n\ge3$, CRD's
+$p=4$ ratio is at most $13962211151/10^{10}<7/5$. The same upper
+bound holds at $n=2$, where the exact CRD factor is the smaller
+$(1+8^{1/4})/2$. In the plane, mixing URCM with probability $1/100$
+and CRD otherwise gives a uniform factor at most
+$279815366451/200000000000<7/5$.
+\end{theorem}
+
+\begin{proof}
+On a nonconstant profile translate a fourth-power minimizer to
+zero and scale so $O_4=1$. Let $X$ be a uniformly chosen report,
+so $\E\norm X^4=1$. Write
+\[
+ B=\E\norm X^2,\qquad m=\E X,\qquad M=\norm m^2,\qquad
+ K=\E[XX^T].
+\]
+Stationarity gives $\E[\norm X^2X]=0$. It follows that
+$Bm=\E[(B-\norm X^2)(X-m)]$. By Cauchy--Schwarz,
+\[
+ B^2 M\le(1-B^2)(B-M),\qquad M\le B(1-B^2),\qquad 0<B\le1.
+\]
+The factors on the right are the variance of $\norm X^2$
+and $\E\norm{X-m}^2$. The last bound uses $\E\norm X^4=1$.
+For fixed $y$ expand the fourth power and apply stationarity:
+\begin{equation}\label{eq:fourth-expansion}
+ \E\norm{X-y}^4
+ =1+2B\norm y^2+4y^TKy-4\norm y^2(m\cdot y)+\norm y^4.
+\end{equation}
+The matrix $K$ is positive semidefinite with trace $B$, so
+$m^TKm\le BM$. At $y=m$, \eqref{eq:fourth-expansion} is thus
+at most $1+6BM-3M^2$, an increasing expression for $M\in[0,B]$.
+Substituting $M\le B(1-B^2)$ and putting $t=B^2$ bounds the
+centroid fourth moment by $P(t)=1+3t-3t^3$.
+
+For RD, let $X'$ be an independent uniformly chosen report.
+Averaging \eqref{eq:fourth-expansion} at $y=X'$ makes the term
+with $m\cdot y$ vanish by stationarity and gives
+\[
+ \E\norm{X-X'}^4=2+2B^2+4\tr(K^2)\le 2+6t=:Q(t),
+\]
+where $\tr(K^2)\le(\tr K)^2$. The expected realized RD norm
+is $\E_{X'}[(\E_X\norm{X-X'}^4)^{1/4}]$, at most $Q(t)^{1/4}$
+by concavity. Therefore
+\begin{equation}\label{eq:fourth-bound}
+ \alpha_4(\CRD)\le \tfrac12\max_{0\le t\le1}
+ \{P(t)^{1/4}+Q(t)^{1/4}\}\le\frac{13962211151}{10^{10}}.
+\end{equation}
+
+For the last inequality, cover $[0,1]$ by the $100$ closed
+intervals $[l_i,h_i]=[i/100,(i+1)/100]$. In interval $i$ the
+polynomials are bounded above by $1+3h_i-3l_i^3$ and $2+6h_i$.
+For a nonnegative rational $a/b$, round its fourth root up to
+$k/S$ with $S=10^{10}$ and $k$ the least nonnegative integer
+satisfying $bk^4\ge aS^4$. For completeness, the calculation is
+specified by the following integer recurrences, where $U(a,b)$
+returns this least integer:
+\begin{align*}
+ a_i&=U(10^6+30000(i+1)-3i^3,10^6),\\
+ b_i&=U(200+6(i+1),100),\\
+ H_0&=0,\qquad H_{i+1}=\max\{H_i,a_i+b_i\}\quad(0\le i<100).
+\end{align*}
+To compute $U$, set $j=\lfloor aS^4/b\rfloor$ and
+$k_0=\operatorname{isqrt}(\operatorname{isqrt}(j))$, with
+$\operatorname{isqrt}$ the integer square root rounded down.
+Use $k_0$ if $bk_0^4=aS^4$ and $k_0+1$ otherwise. This yields
+$H_{100}=27924422302$, attained at $i=77$, where
+$(a_i,b_i)=(11847825657,16076596645)$. Dividing by $2S$ gives
+\eqref{eq:fourth-bound}. The supplied verifier implements these
+whole-interval enclosures with rationals and integer roots.
+
+The CLW CRD upper bound \eqref{eq:clw-crd} at $p=4$ exceeds $7/5$
+already at $n=3$, since $\sqrt{4/3}>23/20$ and $8^{1/4}>33/20$.
+It increases with $n$. Thus \eqref{eq:fourth-bound} strictly
+improves that published guarantee at every $n\ge3$. The exact
+$n=2$ CRD factor follows from the midpoint and endpoint costs.
+For the planar mixture use the CLW URCM upper bound $8^{1/4}$.
+With $U(8,1)=16817928306$, weighting the two bounds by $1/100$
+and $99/100$ gives the stated uniform rational bound. Constant
+profiles are unanimous for both mechanisms.
+\end{proof}
+
+The $p=4$ mixture improves on the published population-uniform
+bound through the sharper CRD estimate. At $n=3,p=2$ the
+comparison in Theorem~\ref{thm:hybrid-three} is with CRD's actual
+worst-case ratio. At $p=4$ the $3{:}1$ split in
+Section~\ref{sec:clusters} gives a CRD lower bound greater than
+$1.36261698$ in any finite dimension, leaving the exact CRD
+ratio open.
+
+\section{Two-location profiles}\label{sec:clusters}
+
+Let the two locations be $0$ and $1$ on a line, with masses $u=1-t$
+and $t$, where $0<t\le1/2$. Projection onto the segment can only
+improve the benchmark objective. For $p>1$ its minimizer $z$
+satisfies $u z^{p-1}=t(1-z)^{p-1}$, so substitution and averaging
+the centroid and RD costs give
+\begin{align}
+ O_p^{-1}&=\bigl(t^{-1/(p-1)}+u^{-1/(p-1)}\bigr)^{(p-1)/p},
+ \label{eq:cluster-opt}\\
+ R_{\CRD}&=\frac{(ut^p+tu^p)^{1/p}+ut^{1/p}+tu^{1/p}}{2O_p}.
+ \label{eq:cluster-crd}
+\end{align}
+For $t<1/2$ the two coordinate medians both select the strict
+majority location for every frame. Hence URCM's ratio is
+$t^{1/p}/O_p$.
+
+If $t=1/2$, the lower median in a rotated frame picks a common
+endpoint for both coordinates on half the frames. On the other
+half it picks mixed coordinates, whose distances to the endpoints
+have the distribution of $\cos\theta,\sin\theta$ for
+$\theta$ uniform on $[0,\pi/2]$, up to exchange. The midpoint
+benchmark is $1/2$. The resulting finite-$p$ ratio is
+\begin{equation}\label{eq:tie}
+ \frac{D_p}{2}\left[1+\frac{2}{\pi}\int_0^{\pi/2}
+       (\cos^p\theta+\sin^p\theta)^{1/p}\,d\theta\right].
+\end{equation}
+At $p=2$ this equals $\sqrt2$. At infinity the integral has
+integrand $\max\{\cos\theta,\sin\theta\}$, so the ratio equals
+$1+2\sqrt2/\pi<2$. These balanced profiles differ from the strict
+majority and outlier constructions for uniform URCM tightness.
+
+The verifier evaluates \eqref{eq:cluster-opt} and
+\eqref{eq:cluster-crd} and the strict-majority URCM formula
+for all splits up to exchange at $n=2,3,4,5$ and
+$p\in\{3/2,2,4\}$. In particular, the $3{:}1$ split at $p=4$
+has CRD ratio strictly above $1.36261698$, certified before
+decimal display rounding. The odd replication lower bounds
+are enclosed by $[1.04538513,1.04538514]$ at $n=3$ and
+$[1.10193268,1.10193269]$ at $n=5$. The exact expressions in
+Theorem~\ref{thm:l2} and \eqref{eq:tie} apply beyond this enumeration.
+
+\section{Open questions and verification}\label{sec:verification}
+
+At $p=2$ the odd-population replication bound tends to $A$ as $n$ grows.
+The exact planar three-agent optima at $p=1,2$ remain open. At $p=2$
+it is also open whether every fixed odd $n$ admits a planar improvement
+over $A$. At $p=1$ the optimal population-uniform planar guarantee
+remains open. The two-agent spectrum is complete in every positive finite
+dimension. The general-population planar optimum at maximum cost and the
+exact population-uniform CRD ratio at $p=4$ remain open.
+
+\paragraph{AI assistance and verification.}
+The author used AI assistance in preparing the manuscript and the
+verification materials. The Lean file \path{lean/EuclideanLpFacility.lean}
+checks the two earlier pointwise duals, the power-mean and outward
+derivative chords, their endpoint reduction, the scalar slacks, mixing
+identity and middle-branch formula. It also checks the $p=2$ CRD
+inequality, the elementary hybrid envelope, the CRD quadratic majorant,
+the finite-profile tangent, the polynomial denominator clearing and the
+two-profile incentive algebra. The averaging, strategyproofness,
+replication, Fourier analysis and fourth-moment arguments are proved in
+the text. The Python verifier in \path{scripts/verify.py} reproduces
+\path{scripts/results.txt} with exact rational arithmetic, including
+the Bernstein cover, the hybrid upper and lower estimates, the integral
+sum-cost obstruction and the $p=4$ interval cover. The additional
+$4851$ pointwise substitutions for the earlier finite-$p$ dual are
+diagnostics. The build records and axiom reports accompany the source.
+
+\appendix
+\section{Additional three-agent certificates}\label{app:additional}
+\subsection{An elementary three-agent mixture}
+
+\begin{theorem}\label{thm:hybrid-three}
+For three planar agents at $p=2$, use URCM with probability
+$w=1/16385$ and CRD otherwise. The resulting SP mechanism has
+ratio at most $A-(A-7/6)/16385<A-1/491550$ over all triples.
+\end{theorem}
+
+\begin{proof}
+Both components are SP by Section~\ref{sec:model}. Constant
+profiles are unanimous. For a nonconstant triple translate and
+scale the reports so $\bar x=0$ and $V=1$. This preserves the
+ratio for both components. Write $x_i=Tu_i$ for the unit vertices
+$u_i$ of a centered equilateral triangle. The only linear relation
+among the $u_i$ is their zero sum, so $T$ exists. Their second
+moment is $I/2$, hence $T^TT$ has trace $2$ and eigenvalues
+$1\pm\rho$ with $0\le\rho\le1$. This includes singular $T$.
+For $s_i=\norm{x_i}^2$, the deviations $s_i-1$ equal
+$\rho\cos(2\theta_i)$ in an eigenbasis. Three equispaced angles
+give
+\[
+ 0\le s_i\le2,\qquad \frac13\sum_i s_i=1,\qquad
+ \frac13\sum_i(s_i-1)^2=\rho^2/2.
+\]
+The function $f(s)=\sqrt{1+s}$ on $[0,2]$ satisfies
+$-f''(s)\ge 1/(4\cdot3^{3/2})>1/24$. The quadratic tangent
+bound at $1$ and \eqref{eq:l2-crd} therefore give
+$\alpha_2(\CRD;X)\le A-\rho^2/192$, where the second argument
+indicates the ratio at this profile.
+
+For an equilateral unit triangle, CM has norm at most $1/2$ in
+every orthogonal frame. Rotating or reflecting the axes preserves
+the norm of the coordinate-median outcome, and permuting vertices
+leaves it unchanged. The triangle's $2\pi/3$ and the axes'
+$\pi/2$ symmetries, together with reflection, let us take a vertex
+angle $\theta\in[0,\pi/6]$. In this range the median coordinates
+are $\cos(\theta-2\pi/3)$ and $\sin\theta$. The squared norm minus
+$1/4$ is
+$\tfrac12\sin\theta(3\sin\theta-\sqrt3\cos\theta)\le0$.
+
+Write $T=Q\sqrt{T^TT}$ with $Q$ orthogonal, extending the
+isometry on the image of $\sqrt{T^TT}$ when necessary. Since
+$|\sqrt{1\pm\rho}-1|\le\rho$, we have $\norm{T-Q}_{\rm op}\le\rho$.
+Replacing each $Qu_i$ by $x_i$ therefore moves each coordinate
+median by at most $\rho$ in any frame, by monotonicity of the
+order statistic. Each rotated outcome has norm at most
+$1/2+\sqrt2\rho$. If $\rho\le1/16$ this is less than $3/5$, so
+\eqref{eq:variance} bounds URCM's ratio by $\sqrt{34}/5<7/6$.
+If $\rho\ge1/16$, the CRD gap is at least $\delta=1/49152$,
+while CLW's URCM bound is $\sqrt2<3/2$ \cite{clw1,clw2}.
+
+For a general mixing weight $w$, these two regions give the
+upper envelopes
+\[
+ (1-w)A+w\,7/6,\qquad (1-w)(A-\delta)+w\,3/2.
+\]
+The first decreases and the second increases with $w$. They
+coincide at $w=\delta/(1/3+\delta)=1/16385$. The common value
+is $A-w(A-7/6)$, and $A>6/5$ makes the gap strictly greater
+than $w/30=1/491550$. This optimizes the two upper envelopes.
+\end{proof}
+
+\subsection{A geometric-median manipulation at sum cost}
+
+\begin{theorem}\label{thm:fermat}
+Every planar SP mechanism for three agents has sum-cost ratio strictly
+greater than $100001/100000$ on at least one of the two profiles
+$X=(A_0,B,C)$ and $X'=(P,B,C)$, where
+\begin{align*}
+ A_0&=(4,0), & B&=(-1/2,\sqrt3/2),\\
+ C&=(-3/2,-3\sqrt3/2), & P&=(1/16,-\sqrt3/4).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Write $F_X(y)=\sum_i\norm{x_i-y}$. At $X$ the report directions
+from zero make angles of $120^\circ$ and sum to zero as unit
+vectors. The convex objective is stationary at zero and has
+minimum $F_X(0)=8$. For any report $x=du$ with $d>0$, $\norm u=1$,
+and any $y$ with $r=\norm y$, we have
+\[
+ \norm{x-y}-d+u\cdot y\ge\frac{r^2-(u\cdot y)^2}{2(d+r)}.
+\]
+Indeed the left side times $\norm{x-y}+d-u\cdot y$ equals the
+numerator, and this second factor is nonnegative and at most
+$2(d+r)$. If the factor vanishes, the numerator vanishes and
+the left side is nonnegative by the norm's supporting inequality.
+The three distances $d$ are at most $4$. The sum of squared
+projections onto the three unit directions is $3r^2/2$. Summing
+and canceling the linear terms gives
+\begin{equation}\label{eq:l1-growth}
+ F_X(y)-8\ge f(r):=\frac{3r^2}{4(4+r)}.
+\end{equation}
+This $f$ is increasing and convex on $[0,\infty)$, as follows
+from $r^2/(4+r)=r-4+16/(4+r)$.
+
+At $X'$ write $u_B,u_C$ for the unit vectors from $P$ to $B,C$.
+The squared distances $\norm{B-P}^2,\norm{C-P}^2$ are
+$513/256,1825/256$, and $(B-P)\cdot(C-P)=-495/256$. Thus
+$u_B\cdot u_C=-495/\sqrt{513\cdot1825}<-51/100$ by squaring,
+which implies $\norm{u_B+u_C}<99/100$. Supporting inequalities
+for the two fixed reports, plus the distance to $P$, show
+\begin{equation}\label{eq:l1-sharp}
+ F_{X'}(y)-F_{X'}(P)\ge\tfrac1{100}\norm{y-P}.
+\end{equation}
+Consequently $P$ is the unique optimum at $X'$.
+Also $F_{X'}(P)<5$ by the two squared distances,
+$\norm P^2=49/256<1/4$, and
+$\norm{A_0-P}^2=4017/256<(4-1/32)^2$.
+
+Suppose the mechanism were within $1+\epsilon$ of optimal
+at both profiles for $\epsilon=1/100000$, with outcome laws
+$Y,Y'$ respectively. By \eqref{eq:l1-growth} and Jensen's
+inequality, $f(\E\norm Y)\le8\epsilon$. Since
+$f(1/40)>8\epsilon$, we have $\E\norm Y<1/40$. From
+\eqref{eq:l1-sharp} we similarly have $\E\norm{Y'-P}\le500\epsilon$.
+The truthful cost of the agent at $A_0$ is at least
+$4-\E\norm Y$. Reporting $P$ gives cost at most
+$\norm{A_0-P}+\E\norm{Y'-P}$. The latter is strictly smaller
+because $1/40+500\epsilon<1/32$. This contradicts SP.
+\end{proof}
+
+The same profiles show that the deterministic geometric median is
+manipulable: the facility moves from $0$ to $P$ and the agent at
+$A_0$ gains more than $1/32$. The mixture with geometric-median
+probability $99/100$ and RD otherwise is also manipulable. The
+weighted gain from the median exceeds $99/(100\cdot32)$, while
+the weighted extra RD cost is less than $4/(100\cdot3)$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

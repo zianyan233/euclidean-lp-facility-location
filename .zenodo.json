@@ -1,0 +1,22 @@
+{
+  "title": "Unrestricted Randomized Bounds for Euclidean Facility Location under Lp Social Cost",
+  "creators": [
+    {"name": "Wang, Yuanhongde", "orcid": "0009-0002-0915-1481"}
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "description": "<p>This preprint determines the optimal unrestricted randomized strategyproof ratio for two agents under expected realized Lp social cost, for every exponent from 1 to infinity and every positive finite Euclidean dimension. On the line, centroid random dictatorship (CRD) is optimal throughout. In higher dimensions the transitions occur at D = 5/3 and D = sqrt(2) + 1/2, where D = 2^(1-1/p). Between them the optimum is attained by random dictatorship mixed with a perpendicular-bisector sphere lottery.</p><p>For three planar agents the unrestricted root-mean-square-cost optimum is at least 739/625 and strictly below 1.198790. A mixture using uniformly rotated coordinate-wise median at weight 23/343 is within 0.000003 of the best fixed mixture with CRD. At sum cost two integral triples force a ratio above 20017/20000. Both exact three-agent optima remain open. The paper also proves optimality of CRD at p = 2 for every even population and uniformly over populations, and a uniform quartic-cost CRD bound of 1.3962211151 for populations of at least three.</p><p>Selected inequalities are formalized in Lean. Exact rational Python certificates accompany the proofs. The paper is licensed under CC BY 4.0 and the verification code under MIT.</p>",
+  "keywords": [
+    "Euclidean facility location",
+    "randomized mechanism design",
+    "strategyproofness in expectation",
+    "Lp social cost",
+    "approximation ratios",
+    "centroid random dictatorship",
+    "uniformly rotated coordinate-wise median",
+    "Bernstein certificates",
+    "Lean"
+  ]
+}

@@ -1,0 +1,36 @@
+Verified in the repository root on 2026-12-07
+
+Manuscript
+  cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  pdfTeX 1.40.25 (TeX Live 2023/Debian), BibTeX 0.99d.
+  All four commands exited 0. The complete sequence was repeated after
+  cross-references stabilized. All three passes of that sequence had
+  0 LaTeX warnings, 0 errors, 0 undefined references or citations,
+  0 overfull hboxes and 0 underfull boxes. BibTeX had 0 warnings.
+  The delivered PDF has 18 pages. Its author metadata, first-page ORCID
+  and license links, and four requested arXiv links were checked in the PDF.
+
+Lean
+  PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/EuclideanLpFacility.lean
+  Lean 4.33.1. Exit 0, 0 warnings, 0 sorry.
+  All 17 public theorems report exactly [propext, Classical.choice, Quot.sound].
+  The complete #print axioms output is in lean/verification.log.
+
+Python
+  export OPENBLAS_NUM_THREADS=1
+  set -o pipefail
+  python3 -B scripts/verify.py | diff -u scripts/results.txt -
+  Python 3.12.3. Verifier exit 0, diff exit 0, empty diff.
+  The signed dual covered the domain with 13 Bernstein rectangles
+  (maximum depth 12). The planar mixture used 2048 exact intervals.
+  The two-profile p=1 certificate and all 100 p=4 intervals passed.
+
+Metadata
+  CITATION.cff passed the official CFF 1.2.0 JSON Schema.
+  .zenodo.json parsed as JSON. The creator, ORCID, publication type and
+  license fields match the preprint. The DOI is pending assignment.
+
+SHA-256
+e561c3b34c69e3a127f126e1645e032e96f3010cfb9e4d650ff6173a0410d2f9  paper/main.pdf
+9cca764330a7df40af2886281c98f4be91fcd13f94581b02071db00edb53b947  lean/EuclideanLpFacility.lean
+4ee342b60ced860f308a78313bace474f94f25c5968f2585578997aa14c694a2  scripts/results.txt
